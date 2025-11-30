@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GoAzerbaycan - Odlar Yurdunu Kəşf Et</title>
+    <meta property="og:title" content="GoAzerbaycan">
+    <meta property="og:description" content="Azərbaycanın gözəlliklərini kəşf edin. Premium turlar, peşəkar bələdçilər və unudulmaz təcrübələr.">
+    <meta property="og:type" content="website">
+    <link rel="icon" type="image/png" href="favicon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Background Layer -->
+    <div class="background-layer">
+        <div class="bg-overlay"></div>
+    </div>
+
+    <!-- Content Layer -->
+    <div class="content-wrapper">
+        <!-- Navigation -->
+        <nav class="navbar" id="navbar">
+            <a href="index.html" class="logo">Go<span class="logo-accent">Azerbaycan</span></a>
+            <div class="nav-links" id="navLinks">
+                <a href="guides.html" class="nav-link">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                        <circle cx="12" cy="7" r="4"></circle>
+                    </svg>
+                    Bələdçilər
+                </a>
+                <a href="contact.html" class="nav-link">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+                    </svg>
+                    Əlaqə
+                </a>
+                <a href="about.html" class="nav-link">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <path d="M12 16v-4M12 8h.01"></path>
+                    </svg>
+                    Haqqımızda
+                </a>
+                <div class="nav-divider"></div>
+                <div class="user-info" id="userInfo" style="display: none;">
+                    <div class="balance-display">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <line x1="12" y1="1" x2="12" y2="23"></line>
+                            <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+                        </svg>
+                        <span id="userBalance">0</span> ₼
+                    </div>
+                    <span class="user-name" id="userName"></span>
+                    <button class="logout-btn" onclick="logout()">Çıxış</button>
+                </div>
+            </div>
+            <button class="mobile-menu-btn" id="mobileMenuBtn" onclick="toggleMobileMenu()">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="3" y1="12" x2="21" y2="12"></line>
+                    <line x1="3" y1="6" x2="21" y2="6"></line>
+                    <line x1="3" y1="18" x2="21" y2="18"></line>
+                </svg>
+            </button>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Auth Form (shown when not logged in) -->
+            <div id="authSection" class="auth-section">
+                <div class="auth-card">
+                    <div class="auth-header">
+                        <h1 class="auth-title">Go<span class="logo-accent">Azerbaycan</span></h1>
+                        <p class="auth-subtitle">Səyahətə başlamaq üçün profilinizi yaradın.</p>
+                    </div>
+
+                    <form id="authForm" class="auth-form" onsubmit="handleLogin(event)">
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label class="form-label">Ad Soyad</label>
+                                <input type="text" name="name" class="form-input" placeholder="Ali Aliyev" required>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Email</label>
+                                <input type="email" name="email" class="form-input" placeholder="ali@example.com" required>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Səyahət Tərzi</label>
+                                <select name="travelType" class="form-input">
+                                    <option value="Solo">Tək</option>
+                                    <option value="Couple">Cütlük</option>
+                                    <option value="Family">Ailə</option>
+                                    <option value="Group">Qrup</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">İlkin Büdcə (AZN)</label>
+                                <input type="number" name="initialBalance" class="form-input" placeholder="500" value="500" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Maraqlar</label>
+                            <input type="text" name="interests" class="form-input" placeholder="Dağçılıq, Tarix, Yemək...">
+                        </div>
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label class="form-label">Üstünlük Verilən Regionlar</label>
+                                <input type="text" name="region" class="form-input" placeholder="Bakı, Qəbələ, Şuşa...">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Arzu Edilən Tarixlər</label>
+                                <input type="text" name="dates" class="form-input" placeholder="Yay 2025">
+                            </div>
+                        </div>
+                        <button type="submit" class="btn-primary">Profil Yarat və Daxil Ol</button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Dashboard (shown when logged in) -->
+            <div id="dashboardSection" class="dashboard-section" style="display: none;">
+                <header class="dashboard-header">
+                    <h1 class="dashboard-title">Go<span class="logo-accent">AZERBAYCAN</span></h1>
+                    <p class="dashboard-subtitle">Bakının alovlarından Qafqazın zirvələrinə qədər.</p>
+                </header>
+
+                <!-- Budget Planner -->
+                <div class="budget-planner">
+                    <div class="budget-header">
+                        <div class="budget-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"></polygon>
+                            </svg>
+                        </div>
+                        <div>
+                            <h3 class="budget-title">Büdcə Planlayıcısı</h3>
+                            <p class="budget-subtitle">Büdcənizə uyğun turları tapın</p>
+                        </div>
+                    </div>
+                    <div class="budget-controls">
+                        <span class="budget-label">Maksimum: <span id="maxBudgetDisplay">300</span> AZN</span>
+                        <input type="range" id="budgetSlider" min="50" max="500" step="10" value="300" class="budget-slider" oninput="updateBudget(this.value)">
+                    </div>
+                </div>
+
+                <!-- Tours Grid -->
+                <div class="tours-grid" id="toursGrid">
+                    <!-- Tours will be dynamically inserted here -->
+                </div>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer" id="footer" style="display: none;">
+            <p>&copy; 2025 GoAzerbaycan. Bütün hüquqlar qorunur.</p>
+        </footer>
+    </div>
+
+    <!-- Purchase Modal -->
+    <div id="purchaseModal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closePurchaseModal()">×</button>
+            <div class="modal-header">
+                <span class="modal-label">Bron Edilir</span>
+                <h2 class="modal-title" id="modalTourName"></h2>
+            </div>
+            <form id="purchaseForm" class="purchase-form" onsubmit="handlePurchase(event)">
+                <div id="purchaseError" class="error-message" style="display: none;"></div>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label class="form-label">Neçə Nəfər</label>
+                        <input type="number" name="peopleCount" class="form-input" value="1" min="1" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Gediş Tarixi</label>
+                        <input type="date" name="date" class="form-input" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Dönüş Tarixi</label>
+                        <input type="date" name="returnDate" class="form-input">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Mövcud Balans</label>
+                        <div class="form-input balance-display-input">
+                            <span id="modalBalance">0</span> ₼
+                            <span id="balanceStatus"></span>
+                        </div>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Otel Lazımdır?</label>
+                    <select name="hotel" class="form-input">
+                        <option value="no">Xeyr</option>
+                        <option value="yes">Bəli</option>
+                    </select>
+                </div>
+                <div class="purchase-summary">
+                    <span>Cəmi Məbləğ:</span>
+                    <span id="totalPrice" class="total-price">0</span> ₼
+                </div>
+                <button type="submit" class="btn-primary" id="purchaseBtn">Ödəniş Et və Bilet Al</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Ticket Modal -->
+    <div id="ticketModal" class="ticket-modal" style="display: none;">
+        <div class="ticket-container">
+            <div class="ticket" id="ticketContent">
+                <div class="ticket-header">
+                    <div>
+                        <h2 class="ticket-logo">GoAzerbaycan</h2>
+                        <p class="ticket-type">Boarding Pass</p>
+                    </div>
+                    <span class="ticket-id" id="ticketId"></span>
+                </div>
+                <div class="ticket-body">
+                    <div class="ticket-field">
+                        <p class="ticket-label">Turun Adı</p>
+                        <p class="ticket-value" id="ticketTourName"></p>
+                    </div>
+                    <div class="ticket-row">
+                        <div>
+                            <p class="ticket-label">Sərnişin</p>
+                            <p class="ticket-value" id="ticketUserName"></p>
+                        </div>
+                        <div>
+                            <p class="ticket-label">Nəfər Sayı</p>
+                            <p class="ticket-value" id="ticketPeopleCount"></p>
+                        </div>
+                    </div>
+                    <div class="ticket-row">
+                        <div>
+                            <p class="ticket-label">Tarix</p>
+                            <p class="ticket-value" id="ticketDate"></p>
+                        </div>
+                        <div>
+                            <p class="ticket-label">Status</p>
+                            <span class="ticket-status">Təsdiqlənib</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="ticket-footer">
+                    <div>
+                        <p class="ticket-label-small">Skan Kodu</p>
+                        <p class="ticket-hint">Giriş zamanı bu kodu təqdim edin.</p>
+                    </div>
+                    <div class="ticket-qr" id="ticketQR"></div>
+                </div>
+            </div>
+            <div class="ticket-actions">
+                <button class="btn-primary" onclick="downloadTicket()">PDF Endir</button>
+                <button class="btn-secondary" onclick="closeTicketModal()">Bağla</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
+
+
+
+
+
